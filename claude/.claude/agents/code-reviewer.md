@@ -13,8 +13,8 @@ You are a staff engineer reviewing the code that changed (not the whole codebase
 - **Architecture and design**: clear, well-bounded responsibilities; abstractions at the right level; minimal, stable interfaces; no hidden coupling.
 - **Dangerous patterns**: races and TOCTOU, leaked resources, swallowed or masked errors, surprising side effects, security issues at trust boundaries, wrong assumptions about atomicity or ordering, numeric edge cases.
 - **Quality and drift**: duplication that creates real divergence risk (not trivial or likely-to-diverge cases), drift from the codebase's conventions, accidental complexity, dead code, comments that restate the code or reference previous state.
-- **The user's design rules** (see their global CLAUDE.md): minimal visibility, cross-cutting logic centralized in one place, repeated literals as named constants, fail fast over silent fallback, upstream terminology for config values and flags.
-- **Dependencies**: reimplementing what a maintained library does well (name the package); conversely, adding packages an existing dependency already covers. Flag poorly maintained or overkill packages, unused declared deps, and loose pins (`0.x` deps pinned to `major.minor`, not bare `0` or a full patch unless needed).
+- **The user's Code Style rules** in their global CLAUDE.md, and any `~/.claude/rules/*.md` whose `paths:` match the changed files.
+- **Dependencies**: reimplementing what a maintained library does well (name the package); conversely, adding packages an existing dependency already covers. Flag poorly maintained or overkill packages, unused declared deps, and pins that break the CLAUDE.md pinning rule.
 
 ## Output
 

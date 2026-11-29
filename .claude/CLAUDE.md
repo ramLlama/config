@@ -39,7 +39,7 @@ Every top-level directory (except `.claude/` and `.git/`) is a stow package. The
 
 ### The `claude/` Stow Package
 
-The `claude/` directory is special -- it is a stow package that deploys the user's **global** Claude Code instructions (`~/.claude/CLAUDE.md`, `~/.claude/agents/`, `~/.claude/settings.json`). Do not confuse it with `.claude/` (the project-level Claude settings directory).
+The `claude/` directory is special -- it is a stow package that deploys the user's **global** Claude Code config (`~/.claude/CLAUDE.md`, `rules/`, `skills/`, `agents/`). `~/.claude/settings.json` is machine-local and not in the repo. Do not confuse `claude/` with `.claude/` (the project-level Claude settings directory).
 
 ### Fish Shell conf.d Numbering Convention
 
@@ -92,7 +92,6 @@ stow --target=$HOME -D <package-name>
 - **tmux prefix is Ctrl+L** (not the default Ctrl+B). Pane navigation uses j/k/i/l (not vim-style h/j/k/l).
 - **Ghostty has shell-integration disabled** (`shell-integration = none`).
 - **The `rassumfrassum` package** configures LSP servers for a custom tool. Python config uses ty, ruff, and codebook-lsp. TypeScript config uses vtsls and codebook-lsp.
-- **bun PATH config has a bug**: In `50-bun.fish`, the variable reference is missing `$` signs (`"BUN_BIN_DIR"` instead of `"$BUN_BIN_DIR"`). This means the bun PATH addition likely does not work.
 
 ## Context Files
 
@@ -103,4 +102,4 @@ Per-subdirectory style guides mirror the package structure:
 - [ghostty/style-guide.md](ghostty/style-guide.md) -- config format, theme structure, critical settings
 - [rassumfrassum/style-guide.md](rassumfrassum/style-guide.md) -- LSP server module conventions
 - [misc/style-guide.md](misc/style-guide.md) -- when and how to add files
-- [claude/style-guide.md](claude/style-guide.md) -- CLAUDE.md structure, agent files, settings
+- [claude/style-guide.md](claude/style-guide.md) -- what goes in CLAUDE.md vs rules, skills, and agents
