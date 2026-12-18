@@ -14,6 +14,7 @@ Inline instructions in files are marked `#^` or `# ^`. Act on them.
 ## Workflow
 
 - Agree on a plan before non-trivial work.
+- **Edit files only with the Edit and Write tools.** Never edit files through scripts in the shell (python, sed, awk, perl, heredoc redirects). I review edits through the tools.
 - Test-first where practical. Test behavior and invariants, not implementation details or trivial pass-throughs. If a real data fixture exists (e.g. a local DB), test against it.
 - Before stopping for my review of code changes, run the `code-reviewer` agent (pass it the diff and changed files) and fix important findings.
 - Stop for my review before each commit. Don't chain commits. Use the `commit` skill.
